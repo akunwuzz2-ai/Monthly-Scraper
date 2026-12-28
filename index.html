@@ -11,196 +11,92 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
 <style>
 :root{
-  --navy:#092548;
-  --navy-2:#123b6e;
-  --gold:#d4a017;
-  --gold-soft:#fef6dc;
-  --bg:#eef2f7;
-  --card:#ffffff;
-  --ink:#131c2b;
-  --mut:#5a6678;
-  --line:#dce3ed;
-  --link:#0b4f9c;
-  --radius:14px;
-  --shadow:0 10px 30px -12px rgba(9,37,72,.14);
+  --navy:#092548;--navy-2:#123b6e;--gold:#d4a017;--gold-soft:#fef6dc;
+  --bg:#eef2f7;--card:#ffffff;--ink:#131c2b;--mut:#5a6678;--line:#dce3ed;
+  --link:#0b4f9c;--radius:14px;--shadow:0 10px 30px -12px rgba(9,37,72,.14);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
   font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
-  background:var(--bg);
-  color:var(--ink);
-  line-height:1.6;
-  display:flex;
-  flex-direction:column;
-  min-height:100vh;
-  -webkit-font-smoothing:antialiased;
+  background:var(--bg);color:var(--ink);line-height:1.6;
+  display:flex;flex-direction:column;min-height:100vh;-webkit-font-smoothing:antialiased;
 }
 a{color:inherit;text-decoration:none}
 h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;line-height:1.22;letter-spacing:-0.01em}
-
 .wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 16px}
 
-/* Header */
 header{
   background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);
-  color:#fff;
-  position:relative;
-  overflow:hidden;
+  color:#fff;position:relative;overflow:hidden;
 }
 header::after{
-  content:"";
-  position:absolute;
-  right:-80px;top:-80px;
-  width:260px;height:260px;
-  border-radius:50%;
-  background:radial-gradient(circle,rgba(212,160,23,.22),transparent 70%);
+  content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;
+  border-radius:50%;background:radial-gradient(circle,rgba(212,160,23,.22),transparent 70%);
   pointer-events:none;
 }
-.brand{
-  display:flex;
-  align-items:center;
-  gap:14px;
-  padding:20px 0;
-  position:relative;
-  z-index:1;
-}
+.brand{display:flex;align-items:center;gap:14px;padding:20px 0;position:relative;z-index:1}
 .badge-logo{
-  width:46px;height:46px;flex:0 0 auto;
-  border-radius:12px;
-  background:rgba(255,255,255,.12);
-  border:1px solid rgba(255,255,255,.22);
-  display:grid;place-items:center;
-  font-family:'Source Serif 4',serif;
-  font-weight:700;font-size:1.1rem;color:var(--gold);
+  width:46px;height:46px;flex:0 0 auto;border-radius:12px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+  display:grid;place-items:center;font-family:'Source Serif 4',serif;font-weight:700;font-size:1.1rem;color:var(--gold);
 }
 .brand b{display:block;font-size:clamp(1.2rem,3vw,1.55rem);font-family:'Source Serif 4',serif;font-weight:700}
 .brand span{display:block;font-size:.88rem;color:#d6e1f0}
 
-/* Nav */
 nav{
-  background:rgba(9,37,72,.96);
-  backdrop-filter:blur(10px);
-  color:#fff;
-  position:sticky;top:0;
-  border-bottom:3px solid var(--gold);
-  z-index:40;
+  background:rgba(9,37,72,.96);backdrop-filter:blur(10px);color:#fff;
+  position:sticky;top:0;border-bottom:3px solid var(--gold);z-index:40;
   box-shadow:0 4px 18px rgba(9,37,72,.18);
 }
-.nav-inner{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:8px 0;
-}
-.nav-tabs{
-  display:flex;
-  align-items:center;
-  gap:6px;
-  overflow-x:auto;
-  scrollbar-width:none;
-  -webkit-overflow-scrolling:touch;
-}
+.nav-inner{display:flex;align-items:center;gap:10px;padding:8px 0}
+.nav-tabs{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .nav-tabs::-webkit-scrollbar{display:none}
 .nav-tabs a{
-  white-space:nowrap;
-  padding:9px 14px;
-  border-radius:999px;
-  font-size:.92rem;
-  font-weight:600;
-  color:#dbe6f5;
-  transition:background .18s,color .18s;
+  white-space:nowrap;padding:9px 14px;border-radius:999px;font-size:.92rem;font-weight:600;
+  color:#dbe6f5;transition:background .18s,color .18s;
 }
 .nav-tabs a:hover{background:rgba(255,255,255,.12);color:#fff}
 .nav-tabs a[aria-current="page"]{background:var(--gold);color:var(--navy)}
 
-.search-box{
-  margin-left:auto;
-  position:relative;
-  flex:0 1 280px;
-  min-width:180px;
-}
+.search-box{margin-left:auto;position:relative;flex:0 1 280px;min-width:180px}
 .search-box input{
-  width:100%;
-  padding:9px 36px 9px 14px;
-  border-radius:999px;
-  border:1px solid rgba(255,255,255,.22);
-  background:rgba(255,255,255,.12);
-  color:#fff;
-  font:inherit;font-size:.9rem;
-  outline:none;
-  transition:background .18s,border-color .18s,color .18s;
+  width:100%;padding:9px 36px 9px 14px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.12);
+  color:#fff;font:inherit;font-size:.9rem;outline:none;transition:background .18s,border-color .18s,color .18s;
 }
 .search-box input::placeholder{color:#c9d6e8}
 .search-box input:focus{background:#fff;color:var(--ink);border-color:var(--gold)}
 .search-clear{
   position:absolute;right:8px;top:50%;transform:translateY(-50%);
-  border:0;background:transparent;color:inherit;
-  width:24px;height:24px;border-radius:50%;
+  border:0;background:transparent;color:inherit;width:24px;height:24px;border-radius:50%;
   cursor:pointer;display:none;place-items:center;font-size:.85rem;
 }
 .search-box.has-value .search-clear{display:grid}
 
-/* Layout */
-.layout{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 290px;
-  gap:28px;
-  padding:28px 0 40px;
-  flex:1;
-  align-items:start;
-}
-
-.head-bar{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:baseline;
-  justify-content:space-between;
-  gap:10px;
-  border-bottom:2px solid var(--navy);
-  padding-bottom:10px;
-  margin-bottom:20px;
-}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:28px;padding:28px 0 40px;flex:1;align-items:start}
+.head-bar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:2px solid var(--navy);padding-bottom:10px;margin-bottom:20px}
 .head{font-size:clamp(1.25rem,2.6vw,1.6rem);color:var(--navy)}
-.count-pill{
-  font-size:.82rem;font-weight:600;color:var(--navy);
-  background:#dce6f4;padding:4px 10px;border-radius:999px;
-}
+.count-pill{font-size:.82rem;font-weight:600;color:var(--navy);background:#dce6f4;padding:4px 10px;border-radius:999px}
 
-/* Lead Card */
 .lead{
-  display:block;
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  overflow:hidden;
-  margin-bottom:20px;
-  box-shadow:var(--shadow);
-  transition:transform .2s,box-shadow .2s,border-color .2s;
+  display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;margin-bottom:20px;box-shadow:var(--shadow);transition:transform .2s,border-color .2s;
 }
 .lead:hover{transform:translateY(-2px);border-color:#b9c8dc}
 .lead img{width:100%;aspect-ratio:16/9;max-height:430px;object-fit:cover;display:block;background:#e2e8f0}
 .lead-body{padding:20px 22px}
 .tag{
-  display:inline-block;
-  font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
-  color:var(--navy);background:var(--gold-soft);border:1px solid #f0d78c;
-  padding:3px 9px;border-radius:999px;margin-bottom:8px;
+  display:inline-block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--navy);background:var(--gold-soft);border:1px solid #f0d78c;padding:3px 9px;border-radius:999px;margin-bottom:8px;
 }
 .lead h2{font-size:clamp(1.35rem,3vw,1.85rem);margin-bottom:6px}
 .lead:hover h2{color:var(--link)}
 
-/* Feed Rows */
 .feed{display:flex;flex-direction:column;gap:12px}
 .row{
-  display:grid;
-  grid-template-columns:190px minmax(0,1fr);
-  gap:16px;
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:12px;
-  transition:transform .18s,border-color .18s,box-shadow .18s;
+  display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;background:var(--card);
+  border:1px solid var(--line);border-radius:12px;padding:12px;transition:transform .18s,border-color .18s,box-shadow .18s;
 }
 .row:hover{transform:translateY(-1px);border-color:#b9c8dc;box-shadow:0 8px 20px -14px rgba(9,37,72,.25)}
 .row img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:9px;display:block;background:#e2e8f0}
@@ -209,86 +105,41 @@ nav{
 .row p:last-child{color:#374355;font-size:.94rem}
 .meta{color:var(--mut);font-size:.84rem;margin-bottom:6px}
 
-/* Sidebar / Archive */
-aside{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  padding:16px;
-  position:sticky;
-  top:72px;
-  box-shadow:var(--shadow);
-}
+aside{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;position:sticky;top:72px;box-shadow:var(--shadow)}
 .archive-toggle{
-  width:100%;
-  display:flex;align-items:center;justify-content:space-between;
-  background:none;border:0;padding:0;
-  font-family:'Source Serif 4',serif;font-size:1.1rem;font-weight:700;color:var(--navy);
-  cursor:pointer;
+  width:100%;display:flex;align-items:center;justify-content:space-between;background:none;border:0;padding:0;
+  font-family:'Source Serif 4',serif;font-size:1.1rem;font-weight:700;color:var(--navy);cursor:pointer;
 }
 .archive-toggle span{display:none;font-family:'Plus Jakarta Sans',sans-serif;font-size:.8rem;color:var(--mut)}
 .months{margin-top:10px;display:flex;flex-direction:column;gap:4px}
-.months a{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:9px 12px;border-radius:9px;font-size:.92rem;font-weight:500;
-  color:var(--ink);transition:background .15s;
-}
+.months a{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:9px;font-size:.92rem;font-weight:500;color:var(--ink)}
 .months a:hover{background:#eef3f9}
 .months a[aria-current="page"]{background:var(--navy);color:#fff;font-weight:600}
 
-/* Pagination */
 .pages{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .pages a,button.btn{
-  border:1px solid var(--line);background:var(--card);color:var(--ink);
-  padding:9px 14px;border-radius:10px;font:inherit;font-size:.9rem;font-weight:600;
-  cursor:pointer;transition:background .15s,border-color .15s;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:10px;
+  font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;
 }
-.pages a:hover,button.btn:hover{border-color:var(--navy)}
 .pages a[aria-current="page"]{background:var(--navy);color:#fff;border-color:var(--navy)}
 
-/* Article Detail */
-.back-link{
-  display:inline-flex;align-items:center;gap:6px;
-  font-size:.9rem;font-weight:600;color:var(--link);
-  margin-bottom:12px;
-}
-article{
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:clamp(18px,4vw,38px);box-shadow:var(--shadow);
-}
+.back-link{display:inline-flex;align-items:center;gap:6px;font-size:.9rem;font-weight:600;color:var(--link);margin-bottom:12px}
+article{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,4vw,38px);box-shadow:var(--shadow)}
 article h1{font-size:clamp(1.45rem,4vw,2.2rem);color:var(--navy);margin:6px 0 10px}
-article img{
-  width:100%;max-height:500px;object-fit:contain;
-  border-radius:10px;background:#f5f7fa;margin:18px 0;
-}
+article img{width:100%;max-height:500px;object-fit:contain;border-radius:10px;background:#f5f7fa;margin:18px 0}
 .body{white-space:pre-line;font-size:clamp(1rem,1.2vw,1.12rem);max-width:70ch;color:#1e293b;margin-bottom:26px}
 .act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:18px;border-top:1px solid var(--line)}
 .act .primary{background:var(--navy);color:#fff;border-color:var(--navy)}
-.act .ext{
-  padding:9px 14px;border-radius:10px;border:1px solid var(--line);
-  color:var(--link);font-weight:600;font-size:.9rem;
-}
+.act .ext{padding:9px 14px;border-radius:10px;border:1px solid var(--line);color:var(--link);font-weight:600;font-size:.9rem}
 
-.note,.empty{
-  background:var(--gold-soft);border:1px solid #f0d78c;color:#5c4400;
-  padding:12px 16px;border-radius:12px;margin-bottom:16px;font-size:.94rem;
-}
+.note,.empty{background:var(--gold-soft);border:1px solid #f0d78c;color:#5c4400;padding:12px 16px;border-radius:12px;margin-bottom:16px;font-size:.94rem}
 .empty{background:#fff;border-color:var(--line);color:var(--mut)}
 
-/* Skeleton */
-.skel{
-  background:linear-gradient(90deg,#e7edf5 25%,#f4f7fb 50%,#e7edf5 75%);
-  background-size:200% 100%;animation:shimmer 1.2s infinite;border-radius:12px;
-}
+.skel{background:linear-gradient(90deg,#e7edf5 25%,#f4f7fb 50%,#e7edf5 75%);background-size:200% 100%;animation:shimmer 1.2s infinite;border-radius:12px}
 @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 
-footer{
-  background:var(--navy);color:#cbd5e6;
-  padding:22px 0 calc(22px + env(safe-area-inset-bottom));
-  font-size:.88rem;border-top:3px solid var(--gold);
-}
+footer{background:var(--navy);color:#cbd5e6;padding:22px 0 calc(22px + env(safe-area-inset-bottom));font-size:.88rem;border-top:3px solid var(--gold)}
 
-/* Mobile */
 @media(max-width:860px){
   .layout{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:18px}
   aside{position:static;order:-1;padding:12px 14px}
@@ -402,7 +253,8 @@ const q = new URLSearchParams(location.search);
 const key = SOURCES[q.get('s')] ? q.get('s') : 'pusat', SRC = SOURCES[key];
 const $ = id => document.getElementById(id);
 const slug = a => (a.url || a.judul).replace(/[?#].*$/, '').replace(/\/+$/, '').split('/').pop();
-let items = [], month, currentKeyword = '';
+const csvName = ym => `${SRC.prefix}${ymKey(ym)}.csv`;
+let items = [], month;
 
 const link = extra => '?' + new URLSearchParams({ s: key, m: ymKey(month), ...extra });
 const newsLink = a => esc(link({ berita: slug(a) }));
@@ -410,7 +262,6 @@ const picture = a => `<img src="${esc(safeUrl(a.gambar) || PLACEHOLDER)}" alt="$
 const excerpt = a => { const t = (a.content || '').trim(); return t.length > 160 ? t.slice(0, 160).replace(/\s+\S*$/, '') + '…' : t; };
 
 function syncSearchUI(val) {
-  currentKeyword = val;
   $('searchBox').classList.toggle('has-value', val.length > 0);
 }
 
@@ -466,39 +317,57 @@ function renderArticle(a) {
     .then(() => e.target.textContent = '✓ Tautan disalin', () => prompt('Salin tautan ini:', location.href));
 }
 
-async function init() {
-  const d = new Date(), now = { y: d.getFullYear(), m: d.getMonth() + 1 };
-  const asked = parseYM(q.get('m'));
-  const list = Array.from({ length: MONTHS_SHOWN }, (_, i) => shiftYM(now, -i));
-  if (asked && !list.some(x => ymKey(x) === ymKey(asked))) list.push(asked);
-  const ok = await Promise.all(list.map(x => fetch(csvName(x), { method: 'HEAD', cache: 'no-store' }).then(r => r.ok, () => false)));
-  const months = list.filter((_, i) => ok[i]).sort((a, b) => ymKey(b).localeCompare(ymKey(a)));
-  month = asked || months[0] || now;
-  if (months.some(x => ymKey(x) === ymKey(month))) items = (await loadCsv(csvName(month))) || [];
-
-  $('menu').innerHTML = Object.entries(SOURCES).map(([k, s]) =>
-    `<a href="?s=${k}" ${k === key ? 'aria-current="page"' : ''}>${s.name}</a>`).join('');
-  $('months').innerHTML = months.map(x =>
-    `<a href="?s=${key}&m=${ymKey(x)}" ${ymKey(x) === ymKey(month) ? 'aria-current="page"' : ''}>${labelYM(x)}</a>`).join('') || '<span class="meta">Belum ada arsip.</span>';
-
-  $('archiveToggle').onclick = () => {
-    const open = $('archiveBox').classList.toggle('open');
-    $('archiveToggle').setAttribute('aria-expanded', open);
-    $('archiveHint').textContent = open ? 'Tutup ▴' : 'Pilih bulan ▾';
-  };
-
-  $('search').oninput = e => renderList(1, e.target.value.trim());
-  $('clearSearch').onclick = () => { $('search').value = ''; renderList(1, ''); $('search').focus(); };
-
-  const wanted = q.get('berita');
-  const article = wanted && items.find(a => slug(a) === wanted);
-  if (article) renderArticle(article);
-  else {
-    renderList(parseInt(q.get('page')) || 1, '');
-    if (wanted) $('main').insertAdjacentHTML('afterbegin', '<p class="note">Berita ini tidak ditemukan.</p>');
+async function fileExists(name) {
+  try {
+    const r = await fetch(name, { method: 'HEAD', cache: 'no-store' });
+    if (r.ok) return true;
+    if (r.status === 405 || r.status === 403) {
+      const g = await fetch(name, { cache: 'no-store' });
+      return g.ok;
+    }
+    return false;
+  } catch (e) {
+    return false;
   }
 }
-const csvName = ym => `${SRC.prefix}${ymKey(ym)}.csv`;
+
+async function init() {
+  try {
+    if (typeof Papa === 'undefined') throw new Error('PapaParse gagal dimuat.');
+    const d = new Date(), now = { y: d.getFullYear(), m: d.getMonth() + 1 };
+    const asked = parseYM(q.get('m'));
+    const list = Array.from({ length: MONTHS_SHOWN }, (_, i) => shiftYM(now, -i));
+    if (asked && !list.some(x => ymKey(x) === ymKey(asked))) list.push(asked);
+    const ok = await Promise.all(list.map(x => fileExists(csvName(x))));
+    const months = list.filter((_, i) => ok[i]).sort((a, b) => ymKey(b).localeCompare(ymKey(a)));
+    month = asked || months[0] || now;
+    if (months.some(x => ymKey(x) === ymKey(month))) items = (await loadCsv(csvName(month))) || [];
+
+    $('menu').innerHTML = Object.entries(SOURCES).map(([k, s]) =>
+      `<a href="?s=${k}" ${k === key ? 'aria-current="page"' : ''}>${s.name}</a>`).join('');
+    $('months').innerHTML = months.map(x =>
+      `<a href="?s=${key}&m=${ymKey(x)}" ${ymKey(x) === ymKey(month) ? 'aria-current="page"' : ''}>${labelYM(x)}</a>`).join('') || '<span class="meta">Belum ada arsip.</span>';
+
+    $('archiveToggle').onclick = () => {
+      const open = $('archiveBox').classList.toggle('open');
+      $('archiveToggle').setAttribute('aria-expanded', open);
+      $('archiveHint').textContent = open ? 'Tutup ▴' : 'Pilih bulan ▾';
+    };
+    $('search').oninput = e => renderList(1, e.target.value.trim());
+    $('clearSearch').onclick = () => { $('search').value = ''; renderList(1, ''); $('search').focus(); };
+
+    const wanted = q.get('berita');
+    const article = wanted && items.find(a => slug(a) === wanted);
+    if (article) renderArticle(article);
+    else {
+      renderList(parseInt(q.get('page')) || 1, '');
+      if (wanted) $('main').insertAdjacentHTML('afterbegin', '<p class="note">Berita ini tidak ditemukan.</p>');
+    }
+  } catch (err) {
+    console.error(err);
+    $('main').innerHTML = `<p class="note">Gagal memuat portal berita: ${esc(err.message || err)}</p>`;
+  }
+}
 init();
 </script>
 </body>
