@@ -2,139 +2,468 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#092548">
 <title>Portal Berita ATR/BPN Kepulauan Riau</title>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
 <style>
-:root{--navy:#0b2e59;--gold:#d4a017;--bg:#f3f5f8;--card:#fff;--ink:#17202e;--mut:#5d6878;--line:#dde2ea;--link:#0b4f9c}
+:root{
+  --navy:#092548;
+  --navy-2:#123b6e;
+  --gold:#d4a017;
+  --gold-soft:#fef6dc;
+  --bg:#eef2f7;
+  --card:#ffffff;
+  --ink:#131c2b;
+  --mut:#5a6678;
+  --line:#dce3ed;
+  --link:#0b4f9c;
+  --radius:14px;
+  --shadow:0 10px 30px -12px rgba(9,37,72,.14);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Source Sans 3',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;display:flex;flex-direction:column;min-height:100vh}
-a{color:inherit;text-decoration:none}a:hover h2,a:hover h3{color:var(--link)}
-h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;line-height:1.25}
-.wrap{width:100%;max-width:1120px;margin:auto;padding:0 16px}
-header{background:var(--card)}.brand{display:block;padding:18px 16px}.brand b{display:block;font-size:1.5rem;color:var(--navy);font-family:'Source Serif 4',serif}.brand span{color:var(--mut)}
-nav{background:var(--navy);color:#fff;position:sticky;top:0;border-bottom:3px solid var(--gold);z-index:5}
-nav .wrap{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
-nav a{padding:12px 14px;font-weight:600}nav a[aria-current]{background:#ffffff22}
-nav input{margin-left:auto;padding:7px 10px;border:0;border-radius:4px;font:inherit;min-width:0;margin-block:6px}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:32px;padding-block:28px;flex:1;align-content:start;align-items:start}
-.head{font-size:1.35rem;border-bottom:2px solid var(--navy);padding-bottom:6px;margin-bottom:18px}
-.lead{display:block;background:var(--card);border:1px solid var(--line);margin-bottom:18px}.lead img{width:100%;aspect-ratio:16/8;object-fit:cover;display:block}.lead div{padding:18px}.lead h2{font-size:1.6rem}
-.row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}.row img{width:100%;aspect-ratio:3/2;object-fit:cover}.row h3{font-size:1.12rem}
-.meta{color:var(--mut);font-size:.9rem;margin-block:4px}
-aside{background:var(--card);border:1px solid var(--line);padding:16px}aside h2{font-size:1.05rem;margin-bottom:8px}aside a{display:block;padding:7px 8px;border-bottom:1px solid var(--line)}aside a[aria-current]{background:var(--navy);color:#fff}
-.pages{display:flex;flex-wrap:wrap;gap:6px;margin-top:24px}.pages a,button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 13px;font:inherit;cursor:pointer}.pages a[aria-current]{background:var(--navy);color:#fff}
-article{background:var(--card);border:1px solid var(--line);padding:clamp(16px,4vw,36px)}article h1{font-size:clamp(1.5rem,4vw,2.1rem);margin-block:8px}article img{width:100%;max-height:480px;object-fit:contain;margin-block:18px}
-.body{white-space:pre-line;font-size:1.1rem;max-width:70ch;margin-bottom:24px}.act{display:flex;flex-wrap:wrap;gap:14px;align-items:center;color:var(--link)}
-.note{background:#fff5d6;color:#5c4400;padding:10px 14px;margin-bottom:16px}
-footer{background:var(--navy);color:#cbd5e6;padding:24px 0;font-size:.9rem}
-@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:100px minmax(0,1fr)}nav input{width:100%;margin:0 0 8px}}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.6;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;line-height:1.22;letter-spacing:-0.01em}
+
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 16px}
+
+/* Header */
+header{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+}
+header::after{
+  content:"";
+  position:absolute;
+  right:-80px;top:-80px;
+  width:260px;height:260px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(212,160,23,.22),transparent 70%);
+  pointer-events:none;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:20px 0;
+  position:relative;
+  z-index:1;
+}
+.badge-logo{
+  width:46px;height:46px;flex:0 0 auto;
+  border-radius:12px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22);
+  display:grid;place-items:center;
+  font-family:'Source Serif 4',serif;
+  font-weight:700;font-size:1.1rem;color:var(--gold);
+}
+.brand b{display:block;font-size:clamp(1.2rem,3vw,1.55rem);font-family:'Source Serif 4',serif;font-weight:700}
+.brand span{display:block;font-size:.88rem;color:#d6e1f0}
+
+/* Nav */
+nav{
+  background:rgba(9,37,72,.96);
+  backdrop-filter:blur(10px);
+  color:#fff;
+  position:sticky;top:0;
+  border-bottom:3px solid var(--gold);
+  z-index:40;
+  box-shadow:0 4px 18px rgba(9,37,72,.18);
+}
+.nav-inner{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 0;
+}
+.nav-tabs{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tabs a{
+  white-space:nowrap;
+  padding:9px 14px;
+  border-radius:999px;
+  font-size:.92rem;
+  font-weight:600;
+  color:#dbe6f5;
+  transition:background .18s,color .18s;
+}
+.nav-tabs a:hover{background:rgba(255,255,255,.12);color:#fff}
+.nav-tabs a[aria-current="page"]{background:var(--gold);color:var(--navy)}
+
+.search-box{
+  margin-left:auto;
+  position:relative;
+  flex:0 1 280px;
+  min-width:180px;
+}
+.search-box input{
+  width:100%;
+  padding:9px 36px 9px 14px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.12);
+  color:#fff;
+  font:inherit;font-size:.9rem;
+  outline:none;
+  transition:background .18s,border-color .18s,color .18s;
+}
+.search-box input::placeholder{color:#c9d6e8}
+.search-box input:focus{background:#fff;color:var(--ink);border-color:var(--gold)}
+.search-clear{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  border:0;background:transparent;color:inherit;
+  width:24px;height:24px;border-radius:50%;
+  cursor:pointer;display:none;place-items:center;font-size:.85rem;
+}
+.search-box.has-value .search-clear{display:grid}
+
+/* Layout */
+.layout{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 290px;
+  gap:28px;
+  padding:28px 0 40px;
+  flex:1;
+  align-items:start;
+}
+
+.head-bar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:10px;
+  border-bottom:2px solid var(--navy);
+  padding-bottom:10px;
+  margin-bottom:20px;
+}
+.head{font-size:clamp(1.25rem,2.6vw,1.6rem);color:var(--navy)}
+.count-pill{
+  font-size:.82rem;font-weight:600;color:var(--navy);
+  background:#dce6f4;padding:4px 10px;border-radius:999px;
+}
+
+/* Lead Card */
+.lead{
+  display:block;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+  margin-bottom:20px;
+  box-shadow:var(--shadow);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.lead:hover{transform:translateY(-2px);border-color:#b9c8dc}
+.lead img{width:100%;aspect-ratio:16/9;max-height:430px;object-fit:cover;display:block;background:#e2e8f0}
+.lead-body{padding:20px 22px}
+.tag{
+  display:inline-block;
+  font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--navy);background:var(--gold-soft);border:1px solid #f0d78c;
+  padding:3px 9px;border-radius:999px;margin-bottom:8px;
+}
+.lead h2{font-size:clamp(1.35rem,3vw,1.85rem);margin-bottom:6px}
+.lead:hover h2{color:var(--link)}
+
+/* Feed Rows */
+.feed{display:flex;flex-direction:column;gap:12px}
+.row{
+  display:grid;
+  grid-template-columns:190px minmax(0,1fr);
+  gap:16px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:12px;
+  transition:transform .18s,border-color .18s,box-shadow .18s;
+}
+.row:hover{transform:translateY(-1px);border-color:#b9c8dc;box-shadow:0 8px 20px -14px rgba(9,37,72,.25)}
+.row img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:9px;display:block;background:#e2e8f0}
+.row h3{font-size:1.12rem;margin-bottom:4px}
+.row:hover h3{color:var(--link)}
+.row p:last-child{color:#374355;font-size:.94rem}
+.meta{color:var(--mut);font-size:.84rem;margin-bottom:6px}
+
+/* Sidebar / Archive */
+aside{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:16px;
+  position:sticky;
+  top:72px;
+  box-shadow:var(--shadow);
+}
+.archive-toggle{
+  width:100%;
+  display:flex;align-items:center;justify-content:space-between;
+  background:none;border:0;padding:0;
+  font-family:'Source Serif 4',serif;font-size:1.1rem;font-weight:700;color:var(--navy);
+  cursor:pointer;
+}
+.archive-toggle span{display:none;font-family:'Plus Jakarta Sans',sans-serif;font-size:.8rem;color:var(--mut)}
+.months{margin-top:10px;display:flex;flex-direction:column;gap:4px}
+.months a{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:9px 12px;border-radius:9px;font-size:.92rem;font-weight:500;
+  color:var(--ink);transition:background .15s;
+}
+.months a:hover{background:#eef3f9}
+.months a[aria-current="page"]{background:var(--navy);color:#fff;font-weight:600}
+
+/* Pagination */
+.pages{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.pages a,button.btn{
+  border:1px solid var(--line);background:var(--card);color:var(--ink);
+  padding:9px 14px;border-radius:10px;font:inherit;font-size:.9rem;font-weight:600;
+  cursor:pointer;transition:background .15s,border-color .15s;
+}
+.pages a:hover,button.btn:hover{border-color:var(--navy)}
+.pages a[aria-current="page"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* Article Detail */
+.back-link{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.9rem;font-weight:600;color:var(--link);
+  margin-bottom:12px;
+}
+article{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(18px,4vw,38px);box-shadow:var(--shadow);
+}
+article h1{font-size:clamp(1.45rem,4vw,2.2rem);color:var(--navy);margin:6px 0 10px}
+article img{
+  width:100%;max-height:500px;object-fit:contain;
+  border-radius:10px;background:#f5f7fa;margin:18px 0;
+}
+.body{white-space:pre-line;font-size:clamp(1rem,1.2vw,1.12rem);max-width:70ch;color:#1e293b;margin-bottom:26px}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:18px;border-top:1px solid var(--line)}
+.act .primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.act .ext{
+  padding:9px 14px;border-radius:10px;border:1px solid var(--line);
+  color:var(--link);font-weight:600;font-size:.9rem;
+}
+
+.note,.empty{
+  background:var(--gold-soft);border:1px solid #f0d78c;color:#5c4400;
+  padding:12px 16px;border-radius:12px;margin-bottom:16px;font-size:.94rem;
+}
+.empty{background:#fff;border-color:var(--line);color:var(--mut)}
+
+/* Skeleton */
+.skel{
+  background:linear-gradient(90deg,#e7edf5 25%,#f4f7fb 50%,#e7edf5 75%);
+  background-size:200% 100%;animation:shimmer 1.2s infinite;border-radius:12px;
+}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+footer{
+  background:var(--navy);color:#cbd5e6;
+  padding:22px 0 calc(22px + env(safe-area-inset-bottom));
+  font-size:.88rem;border-top:3px solid var(--gold);
+}
+
+/* Mobile */
+@media(max-width:860px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:18px}
+  aside{position:static;order:-1;padding:12px 14px}
+  .archive-toggle span{display:inline}
+  .months{display:none;flex-direction:row;flex-wrap:wrap;gap:6px}
+  aside.open .months{display:flex}
+  .months a{padding:7px 11px;border:1px solid var(--line);font-size:.84rem}
+}
+@media(max-width:600px){
+  .nav-inner{flex-wrap:wrap}
+  .nav-tabs{width:100%}
+  .search-box{flex:1 1 100%;margin-left:0}
+  .row{grid-template-columns:108px minmax(0,1fr);gap:12px;padding:10px}
+  .row h3{font-size:1rem}
+  .row p:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .lead-body{padding:16px}
+}
 </style>
 </head>
 <body>
-<header><a class="wrap brand" href="index.html"><b>Portal Berita ATR/BPN</b><span>Kantor Pertanahan Kabupaten Bintan</span></a></header>
-<nav aria-label="Menu utama"><div class="wrap" id="menu"></div></nav>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <div class="badge-logo" aria-hidden="true">BPN</div>
+      <div>
+        <b>Portal Berita ATR/BPN</b>
+        <span>Kantor Pertanahan Kabupaten Bintan · Kepulauan Riau</span>
+      </div>
+    </a>
+  </div>
+</header>
+
+<nav aria-label="Menu utama">
+  <div class="wrap nav-inner">
+    <div class="nav-tabs" id="menu"></div>
+    <div class="search-box" id="searchBox">
+      <input id="search" type="search" placeholder="Cari berita bulan ini..." aria-label="Cari berita">
+      <button type="button" class="search-clear" id="clearSearch" aria-label="Hapus pencarian">✕</button>
+    </div>
+  </div>
+</nav>
+
 <div class="wrap layout">
-  <main id="main">Memuat berita...</main>
-  <aside><h2>Arsip bulanan</h2><div id="months"></div></aside>
+  <main id="main">
+    <div class="skel" style="height:310px;margin-bottom:16px"></div>
+    <div class="skel" style="height:110px;margin-bottom:12px"></div>
+    <div class="skel" style="height:110px"></div>
+  </main>
+  <aside id="archiveBox">
+    <button type="button" class="archive-toggle" id="archiveToggle" aria-expanded="false">
+      <span>Arsip Bulanan</span>
+      <span id="archiveHint">Pilih bulan ▾</span>
+    </button>
+    <div class="months" id="months"></div>
+  </aside>
 </div>
-<center></center><footer><div class="wrap">© 2026 Powered By Media Center Kantah Bintan . Dashboard Komunikasi Publik.</div></footer></center>
+
+<footer>
+  <div class="wrap">© 2026 Powered By Media Center Kantah Bintan · Dashboard Komunikasi Publik.</div>
+</footer>
+
 <script>
 const perPage = 7, MONTHS_SHOWN = 12;
 const SOURCES = {
   pusat:  { name: 'Berita Pusat',  prefix: 'berita-',        site: 'situs ATR/BPN Pusat' },
   bintan: { name: 'Kantah Bintan', prefix: 'berita-bintan-', site: 'situs Kantah Kab. Bintan' }
 };
-        const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-            '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="100%" height="100%" fill="#e2e8f0"/>' +
-            '<text x="50%" y="50%" fill="#64748b" font-family="sans-serif" font-size="28" text-anchor="middle">Kementerian ATR/BPN</text></svg>'
-        );
+const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="100%" height="100%" fill="#e2e8f0"/>' +
+  '<text x="50%" y="50%" fill="#64748b" font-family="sans-serif" font-size="26" text-anchor="middle">Kementerian ATR/BPN</text></svg>'
+);
 
-        function esc(s) {
-            return String(s == null ? '' : s)
-                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-        }
-        function safeUrl(u) {
-            u = (u || '').trim();
-            return /^https?:\/\//i.test(u) ? u : '';
-        }
-        function pad(n) { return String(n).padStart(2, '0'); }
-        function ymKey(ym) { return `${ym.y}-${pad(ym.m)}`; }
-        function parseYM(s) {
-            const m = /^(\d{4})-(\d{2})$/.exec(s || '');
-            return m ? { y: +m[1], m: +m[2] } : null;
-        }
-        function shiftYM(ym, delta) {
-            const idx = ym.y * 12 + (ym.m - 1) + delta;
-            return { y: Math.floor(idx / 12), m: (idx % 12) + 1 };
-        }
-        function labelYM(ym) {
-            return new Date(ym.y, ym.m - 1, 1).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
-        }
-        function loadCsv(fileName) {
-            return new Promise(resolve => {
-                Papa.parse(fileName, {
-                    download: true,
-                    header: true,
-                    skipEmptyLines: true,
-                    complete: r => resolve(
-                        (r.data || []).filter(i => i.judul && i.judul.trim() && i.judul.trim().toLowerCase() !== 'judul')
-                    ),
-                    error: () => resolve(null)
-                });
-            });
-        }
-
-        // ---------- Inisialisasi ----------
-        async function fileExists(name) {
-            try {
-                const r = await fetch(name, { method: 'HEAD', cache: 'no-store' });
-                return r.ok;
-            } catch (e) { return false; }
-        }
-
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>')
+    .replace(/"/g, '"').replace(/'/g, ''');
+}
+function safeUrl(u) {
+  u = (u || '').trim();
+  return /^https?:\/\//i.test(u) ? u : '';
+}
+function pad(n) { return String(n).padStart(2, '0'); }
+function ymKey(ym) { return `${ym.y}-${pad(ym.m)}`; }
+function parseYM(s) {
+  const m = /^(\d{4})-(\d{2})$/.exec(s || '');
+  return m ? { y: +m[1], m: +m[2] } : null;
+}
+function shiftYM(ym, delta) {
+  const idx = ym.y * 12 + (ym.m - 1) + delta;
+  return { y: Math.floor(idx / 12), m: (idx % 12) + 1 };
+}
+function labelYM(ym) {
+  return new Date(ym.y, ym.m - 1, 1).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+}
+function loadCsv(fileName) {
+  return new Promise(resolve => {
+    Papa.parse(fileName, {
+      download: true,
+      header: true,
+      skipEmptyLines: true,
+      complete: r => resolve(
+        (r.data || []).filter(i => i.judul && i.judul.trim() && i.judul.trim().toLowerCase() !== 'judul')
+      ),
+      error: () => resolve(null)
+    });
+  });
+}
+function imgFallback(img) { img.onerror = null; img.src = PLACEHOLDER; }
 
 const q = new URLSearchParams(location.search);
 const key = SOURCES[q.get('s')] ? q.get('s') : 'pusat', SRC = SOURCES[key];
 const $ = id => document.getElementById(id);
-// Penanda tetap tiap berita: diambil dari alamat aslinya, bukan dari nomor urut
 const slug = a => (a.url || a.judul).replace(/[?#].*$/, '').replace(/\/+$/, '').split('/').pop();
-let items = [], month;
+let items = [], month, currentKeyword = '';
 
 const link = extra => '?' + new URLSearchParams({ s: key, m: ymKey(month), ...extra });
 const newsLink = a => esc(link({ berita: slug(a) }));
-const picture = a => `<img src="${esc(safeUrl(a.gambar) || PLACEHOLDER)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="imgFallback(this)">`;
-const excerpt = a => { const t = (a.content || '').trim(); return t.length > 150 ? t.slice(0, 150).replace(/\s+\S*$/, '') + '…' : t; };
+const picture = a => `<img src="${esc(safeUrl(a.gambar) || PLACEHOLDER)}" alt="${esc(a.judul)}" loading="lazy" referrerpolicy="no-referrer" onerror="imgFallback(this)">`;
+const excerpt = a => { const t = (a.content || '').trim(); return t.length > 160 ? t.slice(0, 160).replace(/\s+\S*$/, '') + '…' : t; };
+
+function syncSearchUI(val) {
+  currentKeyword = val;
+  $('searchBox').classList.toggle('has-value', val.length > 0);
+}
 
 function renderList(page, keyword) {
-  const found = items.filter(a => (a.judul + ' ' + (a.content || '')).toLowerCase().includes(keyword.toLowerCase()));
+  syncSearchUI(keyword);
+  const kw = keyword.toLowerCase();
+  const found = items.filter(a => (a.judul + ' ' + (a.content || '')).toLowerCase().includes(kw));
   const total = Math.max(1, Math.ceil(found.length / perPage));
   page = Math.min(Math.max(1, page), total);
   const shown = found.slice((page - 1) * perPage, page * perPage);
-  let html = `<h1 class="head">${SRC.name}, ${labelYM(month)}</h1>`;
+
+  let html = `<div class="head-bar"><h1 class="head">${SRC.name}, ${labelYM(month)}</h1><span class="count-pill">${found.length} berita</span></div>`;
   if (q.has('id')) html += '<p class="note">Tautan lama berbasis nomor urut sudah tidak berlaku. Silakan pilih beritanya di bawah.</p>';
-  if (!shown.length) html += `<p>${keyword ? 'Tidak ada berita yang cocok di bulan ini.' : 'Belum ada berita untuk bulan ini. Pilih bulan lain di arsip.'}</p>`;
-  html += shown.map((a, i) => {
-    const big = i === 0 && page === 1 && !keyword, h = big ? 'h2' : 'h3';
-    return `<a class="${big ? 'lead' : 'row'}" href="${newsLink(a)}">${picture(a)}<div><${h}>${esc(a.judul)}</${h}><p class="meta">${esc(a.tanggal)}</p><p>${esc(excerpt(a))}</p></div></a>`;
-  }).join('');
-  if (total > 1) html += '<div class="pages">' + Array.from({ length: total }, (_, i) =>
-    `<a href="${esc(link({ page: i + 1 }))}" ${i + 1 === page ? 'aria-current="page"' : ''}>${i + 1}</a>`).join('') + '</div>';
+  if (!shown.length) {
+    html += `<p class="empty">${keyword ? 'Tidak ada berita yang cocok dengan kata kunci di bulan ini.' : 'Belum ada berita untuk bulan ini. Pilih bulan lain di arsip.'}</p>`;
+  } else {
+    const startIdx = (page - 1) * perPage;
+    const rows = [];
+    shown.forEach((a, i) => {
+      const isLead = startIdx + i === 0 && !keyword;
+      if (isLead) {
+        html += `<a class="lead" href="${newsLink(a)}">${picture(a)}<div class="lead-body"><span class="tag">Berita Utama</span><h2>${esc(a.judul)}</h2><p class="meta">${esc(a.tanggal)}</p><p>${esc(excerpt(a))}</p></div></a>`;
+      } else {
+        rows.push(`<a class="row" href="${newsLink(a)}">${picture(a)}<div><h3>${esc(a.judul)}</h3><p class="meta">${esc(a.tanggal)}</p><p>${esc(excerpt(a))}</p></div></a>`);
+      }
+    });
+    if (rows.length) html += `<div class="feed">${rows.join('')}</div>`;
+  }
+
+  if (total > 1) {
+    html += '<div class="pages">' + Array.from({ length: total }, (_, i) =>
+      `<a href="${esc(link({ page: i + 1 }))}" ${i + 1 === page ? 'aria-current="page"' : ''}>${i + 1}</a>`).join('') + '</div>';
+  }
   $('main').innerHTML = html;
 }
 
 function renderArticle(a) {
   document.title = `${a.judul} - Portal Berita ATR/BPN`;
-  $('main').innerHTML = `<p class="meta"><a href="${esc(link({}))}">${SRC.name}, ${labelYM(month)}</a></p>
-    <article><h1>${esc(a.judul)}</h1><p class="meta">${esc(a.tanggal)}</p>
-    ${safeUrl(a.gambar) ? picture(a) : ''}
-    <div class="body">${esc((a.content || '').trim() || 'Isi berita belum tersedia. Silakan buka sumber aslinya.')}</div>
-    <div class="act"><button id="copy">Salin tautan</button>
-    ${safeUrl(a.url) ? `<a href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">Baca di ${SRC.site}</a>` : ''}</div></article>`;
+  $('main').innerHTML = `
+    <a class="back-link" href="${esc(link({}))}">← Kembali ke ${SRC.name}, ${labelYM(month)}</a>
+    <article>
+      <span class="tag">${SRC.name}</span>
+      <h1>${esc(a.judul)}</h1>
+      <p class="meta">${esc(a.tanggal)}</p>
+      ${safeUrl(a.gambar) ? picture(a) : ''}
+      <div class="body">${esc((a.content || '').trim() || 'Isi berita belum tersedia. Silakan buka sumber aslinya.')}</div>
+      <div class="act">
+        <button type="button" class="btn primary" id="copy">Salin tautan</button>
+        ${safeUrl(a.url) ? `<a class="ext" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">Baca di ${SRC.site} ↗</a>` : ''}
+      </div>
+    </article>`;
   $('copy').onclick = e => navigator.clipboard.writeText(location.href)
-    .then(() => e.target.textContent = 'Tautan disalin', () => prompt('Salin tautan ini:', location.href));
+    .then(() => e.target.textContent = '✓ Tautan disalin', () => prompt('Salin tautan ini:', location.href));
 }
 
 async function init() {
@@ -148,14 +477,21 @@ async function init() {
   if (months.some(x => ymKey(x) === ymKey(month))) items = (await loadCsv(csvName(month))) || [];
 
   $('menu').innerHTML = Object.entries(SOURCES).map(([k, s]) =>
-    `<a href="?s=${k}" ${k === key ? 'aria-current="page"' : ''}>${s.name}</a>`).join('') +
-    '<input id="search" type="search" placeholder="Cari berita bulan ini" aria-label="Cari berita">';
+    `<a href="?s=${k}" ${k === key ? 'aria-current="page"' : ''}>${s.name}</a>`).join('');
   $('months').innerHTML = months.map(x =>
-    `<a href="?s=${key}&m=${ymKey(x)}" ${ymKey(x) === ymKey(month) ? 'aria-current="page"' : ''}>${labelYM(x)}</a>`).join('') || 'Belum ada arsip.';
+    `<a href="?s=${key}&m=${ymKey(x)}" ${ymKey(x) === ymKey(month) ? 'aria-current="page"' : ''}>${labelYM(x)}</a>`).join('') || '<span class="meta">Belum ada arsip.</span>';
+
+  $('archiveToggle').onclick = () => {
+    const open = $('archiveBox').classList.toggle('open');
+    $('archiveToggle').setAttribute('aria-expanded', open);
+    $('archiveHint').textContent = open ? 'Tutup ▴' : 'Pilih bulan ▾';
+  };
+
+  $('search').oninput = e => renderList(1, e.target.value.trim());
+  $('clearSearch').onclick = () => { $('search').value = ''; renderList(1, ''); $('search').focus(); };
 
   const wanted = q.get('berita');
   const article = wanted && items.find(a => slug(a) === wanted);
-  $('search').oninput = e => renderList(1, e.target.value.trim());
   if (article) renderArticle(article);
   else {
     renderList(parseInt(q.get('page')) || 1, '');
@@ -163,7 +499,6 @@ async function init() {
   }
 }
 const csvName = ym => `${SRC.prefix}${ymKey(ym)}.csv`;
-function imgFallback(img) { img.onerror = null; img.src = PLACEHOLDER; }
 init();
 </script>
 </body>
