@@ -33,7 +33,7 @@ from scrape import (BULAN, COLUMNS, MIN_GOOD, MIN_REUSE, clean_content_safety,
 BASE = "https://kab-bintan.atrbpn.go.id"
 LIST_URL = BASE + "/berita"
 pusat.BASE = BASE        # parse_detail() memakai BASE untuk mengubah og:image relatif
-MAX_PAGES = 15           # batas aman penelusuran halaman daftar
+MAX_PAGES = 100          # batas aman penelusuran halaman daftar
 MAX_SCROLL = 8           # batas scroll per halaman (untuk daftar "infinite scroll")
 DELAY_MS = 1200          # jeda antar halaman (milidetik)
 CSV_PREFIX = "berita-bintan"
@@ -457,6 +457,7 @@ def scrape_bintan():
                 })
 
             name = _csv_name(ym)
+            rows = pusat.merge_old(rows, load_existing(name))
             pd.DataFrame(rows, columns=COLUMNS).to_csv(name, index=False, encoding="utf-8", quoting=1)
             print(f"📊 {name}: {len(rows)} berita")
     finally:

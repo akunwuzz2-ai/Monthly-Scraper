@@ -34,7 +34,7 @@ from bs4 import BeautifulSoup
 
 BASE = "https://www.atrbpn.go.id"
 LIST_URL = BASE + "/berita"
-MAX_PAGES = 40         # batas aman penelusuran halaman daftar
+MAX_PAGES = 200        # batas aman penelusuran halaman daftar
 DELAY = 1.5            # jeda antar request (detik)
 MAX_WORDS = 600        # batas panjang isi berita yang disimpan
 MIN_REUSE = 150        # isi lama di CSV yang lebih pendek dari ini dicoba ambil ulang
@@ -432,6 +432,18 @@ def load_existing(csv_filename: str) -> dict:
         return {}
 
 
+def merge_old(rows: list, existing: dict) -> list:
+    """Pertahankan berita lama yang tidak terbaca di run ini, supaya tautannya tetap hidup."""
+    seen = {r["url"] for r in rows}
+    rows = rows + [{c: r.get(c, "") for c in COLUMNS} for u, r in existing.items() if u not in seen]
+
+    def day(r):
+        m = DATE_RE.search(r.get("tanggal", ""))
+        return int(m.group(1)) if m else 0
+
+    return sorted(rows, key=day, reverse=True)
+
+
 def determine_targets():
     wib_now = datetime.now(timezone.utc) + timedelta(hours=7)
     # `or` (bukan default getenv) karena GitHub Actions mengirim string kosong
@@ -509,6 +521,7 @@ def scrape_atr_bpn_auto():
                 "content": clean_content_safety(konten),
             })
 
+        rows = merge_old(rows, existing)
         pd.DataFrame(rows, columns=COLUMNS).to_csv(
             csv_filename, index=False, encoding="utf-8", quoting=1
         )

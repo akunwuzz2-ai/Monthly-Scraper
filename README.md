@@ -5,7 +5,7 @@ Paket otomatis untuk mengambil berita Kementerian ATR/BPN berdasarkan bulan & ta
 ## Isi Paket
 - `scrape.py`: Script scraper otomatis yang menghasilkan file `berita-YYYY-MM.csv` dengan kolom `judul`, `tanggal`, `url`, `gambar`, dan `content`.
 - `scrape_bintan.py`: Scraper berita daerah Kantah Kab. Bintan (`kab-bintan.atrbpn.go.id/berita`) yang menghasilkan `berita-bintan-YYYY-MM.csv`. Memakai Playwright karena situsnya aplikasi JavaScript, dan mengimpor fungsi bantu dari `scrape.py` (kedua file harus berada di folder yang sama).
-- `index.html`: Halaman web monitoring berita dengan tab sumber (Pusat / Kantah Bintan) dan menu bulan. Membaca `berita-YYYY-MM.csv` (pusat) dan `berita-bintan-YYYY-MM.csv` (Bintan). Parameter URL: `?s=pusat|bintan&m=YYYY-MM`.
+- `index.html`: Halaman web monitoring berita dengan tab sumber (Pusat / Kantah Bintan) dan menu bulan. Membaca `berita-YYYY-MM.csv` (pusat) dan `berita-bintan-YYYY-MM.csv` (Bintan). Parameter URL: `?s=pusat|bintan&m=YYYY-MM`. Tautan tetap tiap berita: `?s=..&m=..&berita=<slug dari URL asli>`.
 - `requirements.txt`: Daftar library Python yang dibutuhkan.
 - `.github/workflows/scrape.yml`: Jadwal otomatis GitHub Actions setiap hari pukul 08:00 WIB (`0 1 * * *` UTC) sekaligus mendukung pemanggilan manual (`Run workflow`).
 
